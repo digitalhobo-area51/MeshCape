@@ -237,6 +237,20 @@ body, .wiki-root {
   .mc-menu-panel { transition: none; }
 }
 
+/* Live MeshMapper maps (swapped in by the Head HTML Injection script) */
+.page-contents iframe.mc-map {
+  display: block;
+  width: 100%;
+  height: 450px;
+  border: none;
+  border-radius: 16px;
+  margin: 8px 0 16px;
+  background: #E6EBE4;
+}
+@media (max-width: 760px) {
+  .page-contents iframe.mc-map { height: 340px; }
+}
+
 /* Tables: rounded like the radio settings table on meshcape.io */
 .page-contents table {
   border-radius: 16px;

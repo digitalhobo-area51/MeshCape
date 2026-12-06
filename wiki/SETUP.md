@@ -285,7 +285,17 @@ by two files in `wiki/theme/`:
 - `meshcape-wiki.css` → *Theme → CSS Override* (fonts, colours, margins,
   hides the sidebar)
 - `meshcape-menu.html` → *Theme → Head HTML Injection* (the round menu
-  button at top right, replacing the sidebar)
+  button at top right, replacing the sidebar, and live coverage maps)
+
+**Coverage maps:** Wiki.js strips `<iframe>` embeds when a page is saved. To
+show a live MeshMapper map, put a link to a MeshMapper embed address on its own
+line, e.g. `[Coverage map](https://cpt.meshmapper.net/embed.php?zoom=10)`; the
+theme script swaps it for the map. Only `*.meshmapper.net/embed.php` links are
+converted. Options: https://wiki.meshmapper.net/embedding/ (adding `lat`/`lon`
+turns on a 5 km geofence; add `geofence=0` to keep all the region's data).
+
+After syncing pages from GitHub, run *Utilities → Rerender All Pages* if a
+page still shows its old content.
 
 The menu has two links (MeshCape.io Home, MeshCape wiki Main Page). To change
 them, edit `ITEMS` in `meshcape-menu.html`, then paste it in again and

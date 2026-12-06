@@ -1,7 +1,11 @@
 <script>
-/* MeshCape wiki: round menu button like meshcape.io, replacing the sidebar.
+/* MeshCape wiki: round menu button like meshcape.io, replacing the sidebar,
+   and live MeshMapper coverage maps.
    Paste into Administration -> Theme -> Head HTML Injection.
-   Edit ITEMS to change the menu. */
+   Edit ITEMS to change the menu.
+   Maps: Wiki.js strips <iframe> from saved pages, so a link to a MeshMapper embed
+   address (https://<region>.meshmapper.net/embed.php...) is swapped for the live map.
+   Only *.meshmapper.net/embed.php links are converted. */
 (function () {
   var ITEMS = [
     ['MeshCape.io Home', 'https://meshcape.io/'],
@@ -69,9 +73,27 @@
     if (menu.parentNode !== bar) bar.appendChild(menu);
   }
 
+  function embedMaps() {
+    document.querySelectorAll('.page-contents a[href*="meshmapper.net/embed.php"]').forEach(function (a) {
+      var u;
+      try { u = new URL(a.href); } catch (err) { return; }
+      if (u.protocol !== 'https:' || !/^[a-z0-9-]+\.meshmapper\.net$/.test(u.hostname) || u.pathname !== '/embed.php') return;
+      var f = document.createElement('iframe');
+      f.src = u.href;
+      f.title = a.textContent.trim() || 'MeshMapper coverage map';
+      f.loading = 'lazy';
+      f.className = 'mc-map';
+      var p = a.parentElement;
+      if (p && p.tagName === 'P' && p.textContent.trim() === a.textContent.trim()) p.replaceWith(f);
+      else a.replaceWith(f);
+    });
+  }
+
+  function update() { insert(); embedMaps(); }
+
   function start() {
-    insert();
-    new MutationObserver(insert).observe(document.body, { childList: true, subtree: true });
+    update();
+    new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
