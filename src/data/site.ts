@@ -61,13 +61,12 @@ export const references = [
   { id: 'F', title: 'SA Mesh wiki (AU)', note: "South Australia's build notes", href: 'https://wiki.samesh.au' },
 ];
 
-// Paths match the wiki structure (Dec 2026): /start, /mesh, /builds, /community.
+// Paths match the wiki structure (Dec 2026): /start, /coverage, /builds, /community.
 export const wikiSections = [
   { title: 'Start here', path: '/' },
-  { title: 'Region & coverage', path: '/mesh/coverage' },
+  { title: 'Region & coverage', path: '/coverage' },
   { title: 'Recommended settings', path: '/start/settings' },
   { title: 'Companion nodes', path: '/start/companion' },
-  { title: 'Repeaters & deployment checklist', path: '/mesh/repeaters' },
   { title: 'Hardware builds', path: '/builds' },
   { title: 'Home Assistant integration', path: '/builds/home-assistant' },
   { title: 'Troubleshooting', path: '/start/troubleshooting' },
