@@ -36,7 +36,7 @@ export const nav: { href: string; label: string; external?: boolean }[] = [
   { href: 'https://map.meshcore.io/?lat=-33.5379&lon=19.2532&zoom=8', label: 'Dynamic Mesh Map', external: true },
 ];
 
-/** Link to a page on the wiki, e.g. wiki('/hardware/builds'). */
+/** Link to a page on the wiki, e.g. wiki('/builds'). */
 export const wiki = (path = '') => `${site.wikiUrl}${path}`;
 
 // Community channels. href: null hides the button until the link exists.
@@ -61,14 +61,14 @@ export const references = [
   { id: 'F', title: 'SA Mesh wiki (AU)', note: "South Australia's build notes", href: 'https://wiki.samesh.au' },
 ];
 
-// Paths match the starter pages in wiki/seed/.
+// Paths match the wiki structure (Dec 2026): /start, /mesh, /builds, /community.
 export const wikiSections = [
   { title: 'Start here', path: '/' },
-  { title: 'Cape Town region & coverage', path: '/cape-town/region' },
-  { title: 'Recommended settings', path: '/settings/recommended' },
-  { title: 'Companion nodes', path: '/companion' },
-  { title: 'Repeaters & deployment checklist', path: '/repeaters' },
-  { title: 'Hardware builds', path: '/hardware/builds' },
-  { title: 'Home Assistant integration', path: '/home-assistant' },
-  { title: 'Troubleshooting', path: '/troubleshooting' },
+  { title: 'Region & coverage', path: '/mesh/coverage' },
+  { title: 'Recommended settings', path: '/start/settings' },
+  { title: 'Companion nodes', path: '/start/companion' },
+  { title: 'Repeaters & deployment checklist', path: '/mesh/repeaters' },
+  { title: 'Hardware builds', path: '/builds' },
+  { title: 'Home Assistant integration', path: '/builds/home-assistant' },
+  { title: 'Troubleshooting', path: '/start/troubleshooting' },
 ];
